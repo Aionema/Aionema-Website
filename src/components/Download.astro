@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { repo, guide, releases, type Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<footer class="closing" id="download" aria-labelledby="get-title">
+  <picture class="scene" aria-hidden="true">
+    <img class="layer" aria-hidden="true" src="/art/aster-dawn.webp" width="1672" height="941" alt={en ? 'Aster watches a meteor streak across the sky at dawn.' : 'Aster 站在海面上，望着划过黎明的流星'} loading="lazy" decoding="async" />
+  </picture>
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="overture"><span class="north-star"></span>Alpha<span class="tail"></span></div>
+      <h2 class="chapter" id="get-title">{en ? <>Bring <span>Aster</span> home</> : <>把 <span>Aster</span> 带回家</>}</h2>
+      <p class="intro">{en ? 'Aionema is an open-source AI chatbot in alpha. Get the preview on GitHub and connect your favorite language model. Direct downloads open here with the public beta.' : '恒宇是开源 AI 聊天机器人，目前处于 Alpha 阶段。从 GitHub 获取预览版，接上你喜欢的聊天模型，就能和 Aster 见面了。Beta 公测时开放官网下载。'}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={releases} target="_blank" rel="noopener">
+          <Icon name="download" size={21} />{en ? 'Get it on GitHub' : '在 GitHub 下载'}
+        </a>
+        <a class="btn btn--secondary" href={guide('deploy', lang)} target="_blank" rel="noopener">
+          <Icon name="book" size={20} />{en ? 'Setup guide' : '安装指南'}
+        </a>
+      </div>
+      <ul class="systems" aria-label={en ? 'Supported platforms' : '支持的系统'}>
+        {([['windows', 'Windows'], ['macos', 'macOS'], ['linux', 'Linux'], ['docker', 'Docker']] as const).map(([id, name]) =>
+          <li><Icon name={id} size={19}/>{name}</li>
+        )}
+      </ul>
+    </div>
+    <div class="colophon">
+      <a class="nav__logo" href="#home" aria-label={en ? 'Back to top' : '回到首页'}><img src="/aionema.svg" width="50" height="35" alt="" />Aionema</a>
+      <nav aria-label={en ? 'Resources' : '相关链接'}>
+        <a href={guide('platforms', lang)}>{en ? 'Connect a platform' : '平台接入'}</a>
+        <a href={guide('plugins', lang)}>{en ? 'Plugins' : '插件指南'}</a>
+        <a href={repo + '/issues'}>{en ? 'Feedback' : '问题反馈'}</a>
+        <a href={repo}>GitHub</a>
+      </nav>
+      <span>© {new Date().getFullYear()} Aionema</span>
+    </div>
+  </div>
+</footer>

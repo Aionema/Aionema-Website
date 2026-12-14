@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+
+import type { Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const scenes = en ? [
+  {
+    key: 'name', title: 'Nicknames', icon: 'heart',
+    first: 'Call me Pear from now on.', reply: 'Okay, Pear. What are you gonna call me?',
+    when: 'A few days later', question: 'Remember my name?',
+    answer: 'Pear, of course! You still owe me a nickname, by the way.',
+  },
+  {
+    key: 'group', title: 'Inside jokes', icon: 'friends',
+    first: 'Here, “moon fishing” means a midnight snack.', reply: 'Got it. I hope the moon tastes like fries.',
+    when: 'Friday night', question: 'Moon fishing tonight?',
+    answer: 'I’m in! Can we catch a milkshake to go with those fries?',
+  },
+  {
+    key: 'photo', title: 'Photos', icon: 'photo',
+    first: 'Want to go this weekend?', reply: 'A gig by the sea? I want front row seats!',
+    when: 'Saturday afternoon', question: 'What time was that gig?',
+    answer: 'Seven! Doors open at six thirty. We can still get the front row.',
+  },
+] as const : [
+  {
+    key: 'name', title: '小名', icon: 'heart',
+    first: '以后叫我阿梨吧。', reply: '好呀，阿梨。那你叫我什么？',
+    when: '几天后', question: '还记得我叫什么吗？',
+    answer: '阿梨呀。倒是你，还欠我一个小名呢。',
+  },
+  {
+    key: 'group', title: '群聊暗号', icon: 'friends',
+    first: '群里说「捞月亮」，就是去吃夜宵。', reply: '懂了。月亮最好是烤串味的。',
+    when: '周五晚上', question: '今晚捞月亮，去不去？',
+    answer: '去！这次除了烤串，能不能再捞一碗凉面？',
+  },
+  {
+    key: 'photo', title: '图片记忆', icon: 'photo',
+    first: '周末一起去看这场吧。', reply: '海边音乐会？去呀，我想坐第一排。',
+    when: '周六下午', question: '上次那张海报写的几点开场？',
+    answer: '晚上七点，六点半就能入场。第一排还有戏！',
+  },
+] as const;
+---
+<section class="section ground-inverse daily" id="aster" aria-labelledby="daily-title">
+  <picture class="scene" aria-hidden="true">
+    <img class="layer" aria-hidden="true" src="/art/aster-chat.webp" alt={en ? 'Aster smiles as she replies to a message by the sea.' : '海边的 Aster 正低头笑着回消息'} width="1672" height="941" loading="lazy" decoding="async" />
+  </picture>
+  <div class="wrap">
+    <div class="daily-content">
+      <h2 class="chapter" id="daily-title">{en ? <>Chat with <span>Aster</span></> : <>和 <span>Aster</span> 聊聊天</>}</h2>
+      <p class="intro">{en ? 'Mention something in passing on QQ or Telegram, then ask Aster about it a few days later.' : '你在 QQ 或 Telegram 里随口提过的小事，隔几天再问问她。'}</p>
+      <div class="app-frame ui" aria-label={en ? 'Interactive chat preview' : '对话体验'} role="group">
+        <div class="topics" role="tablist" aria-label={en ? 'Choose a topic' : '选择聊天话题'}>
+          {scenes.map(({key, title, icon}, i) =>
+            <button type="button" role="tab" id={`tab-${key}`} aria-controls={`chat-${key}`} aria-selected={i === 0}>
+              <Icon name={icon} size={19} />{title}
+            </button>
+          )}
+        </div>
+        {scenes.map(({key, first, reply, when, question, answer}, i) =>
+          <div class="thread" role="tabpanel" id={`chat-${key}`} aria-labelledby={`tab-${key}`} hidden={i !== 0}>
+            <div class="bubble mine">
+              {key === 'photo' && <span class="poster"><Icon name="moon" size={22}/>{en ? 'Seaside Live' : '海边音乐会'} <small>{en ? 'Doors 6:30 · Show 7 pm' : '18:30 入场 · 19:00 开场'}</small></span>}
+              {first}
+            </div>
+            <div class="answer">
+              <div class="avatar" role="img" aria-label="Aster"></div>
+              <p class="bubble">{reply}</p>
+            </div>
+            <div class="time">{when}</div>
+            <div class="continuation" aria-live="polite">
+              <div class="bubble mine">{question}</div>
+              <div class="answer">
+                <div class="avatar" role="img" aria-label="Aster"></div>
+                <p class="bubble">{answer}</p>
+              </div>
+            </div>
+            <button type="button" class="continue" hidden>
+              <span class="send-line">{question} <Icon name="right" size={19}/></span>
+              <span class="reset-line"><Icon name="replay" size={17}/>{en ? 'Replay chat' : '重聊这段'}</span>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.thread').forEach(thread => {
+    const next = thread.querySelector<HTMLElement>('.continuation')!;
+    const action = thread.querySelector<HTMLButtonElement>('.continue')!;
+    next.hidden = true;
+    action.hidden = false;
+    action.addEventListener('click', () => {
+      next.hidden = !next.hidden;
+      thread.classList.toggle('answered', !next.hidden);
+      if (!next.hidden && next.getBoundingClientRect().bottom > innerHeight) {
+        next.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    });
+  });
+</script>

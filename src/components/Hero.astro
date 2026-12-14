@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { releases, type Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<section class="hero hero--photo" id="home" aria-labelledby="name" data-enter data-box="none" data-tone="dark" data-calm="left">
+  <picture class="layer sky">
+    <img class="hero__bg portrait" src="/art/aster-hero.webp" alt={en ? 'Aster looks into your eyes, touching the glass with one fingertip.' : '蓝发的 Aster 隔着星光望向你，指尖轻触屏幕'} width="1672" height="941" fetchpriority="high" />
+  </picture>
+  <div class="wrap">
+    <div class="hero-text">
+      <button class="touch" type="button" aria-label={en ? 'Touch fingertips with Aster' : '与 Aster 碰碰指尖'} aria-controls="greeting">
+        <span class="ripple"></span><span class="ripple"></span>
+        <span class="glint"></span>
+      </button>
+      <div class="constellation" aria-hidden="true">
+        <i class="shooting"></i><i class="shooting"></i>
+        {[[3,23],[16,18],[22,81],[37,25],[8,85],[45,78],[53,12],[92,74],[34,62],[62,84]].map(([x,y],i) =>
+          <i class="spark" style={`left:${x}%;top:${y}%;--delay:${-i*.37}s`}></i>
+        )}
+      </div>
+      <div class="hero__text">
+        <div class="overture" aria-hidden="true"><span class="north-star"></span>恒宇<span class="tail"></span></div>
+        <h1 id="name" data-enter-whole aria-label={en ? 'Aionema, an AI chat companion' : 'Aionema 恒宇，AI 聊天伙伴'}>A<span class="letter-i"><span>i</span></span>onema</h1>
+        <p class="slogan">{en ? <>Give AI <span>a life of its own.</span></> : <>给 AI <span>完整的一生。</span></>}</p>
+        <p class="hero__lead" aria-live="polite" id="greeting">{en ? <>I’m Aster, an AI friend who remembers you.<br />Say hello. Let’s grow up together.</> : <>我是 Aster，一个会记住你的 AI 聊天伙伴。<br />从第一句「你好」开始，和我一起长大吧。</>}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={releases} title={en ? 'Get the alpha on GitHub' : '在 GitHub 上获取 Alpha 预览版'} target="_blank" rel="noopener"><Icon name="download" size={21}/>{en ? 'Get it on GitHub' : '在 GitHub 下载'}</a>
+          <a class="btn btn--secondary" href="#aster"><Icon name="message" size={21}/>{en ? 'Chat with Aster' : '和 Aster 聊聊'}</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#aster" aria-label={en ? 'Scroll down' : '向下探索'}>
+        <span class="mouse" aria-hidden="true"></span>Scroll<span class="trail"></span>
+      </a>
+      <img class="signature" src="/art/signature.svg" width="145" height="62" alt="Aster" />
+    </div>
+  </div>
+</section>

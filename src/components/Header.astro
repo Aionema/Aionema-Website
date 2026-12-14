@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { repo, guide, type Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const links = [
+  ['home', en ? 'Home' : '首页'], ['aster', en ? 'Meet Aster' : '遇见 Aster'],
+  ['ethos', en ? 'Ethos' : '人格内核'], ['download', en ? 'Get Aionema' : '获取恒宇'],
+];
+---
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">{en ? 'Skip to content' : '跳到正文'}</a>
+    <a class="nav__logo" href="#home" aria-label={en ? 'Aionema home' : 'Aionema 恒宇首页'}>
+      <img src="/aionema.svg" width="57" height="39" alt="" />
+      Aionema <span class="alpha">Alpha</span>
+    </a>
+    <nav class="nav__links" id="navigation" aria-label={en ? 'Main navigation' : '主导航'}>
+      {links.map(([id, label]) => (
+        <div class="nav__item">
+          <a class="nav__link" href={`#${id}`} aria-current={id === 'home' ? 'location' : undefined}>
+            {label}<span class="beacon" aria-hidden="true"></span>
+          </a>
+        </div>
+      ))}
+      <div class="nav__item">
+        <a class="nav__link" href={guide('chat', lang)} target="_blank" rel="noopener">
+          {en ? 'Docs' : '使用文档'} <Icon name="arrow" size={15}/>
+        </a>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <button class="sound" type="button" aria-label={en ? 'Background music' : '背景音乐'} aria-pressed="false" title={en ? 'Play music' : '播放背景音乐'}>
+        <svg viewBox="0 0 26 24" width="26" height="24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          {[3, 8, 5, 10, 4, 7, 2].map((h,i) => <path d={`M${1+i*4} ${12-h}v${2*h}`} style={`--beat:${-i*.17}s`}/>)}
+        </svg>
+      </button>
+      <a class="language" href={en ? '/' : '/en/'} hreflang={en ? 'zh-CN' : 'en'} lang={en ? 'zh-CN' : 'en'} aria-label={en ? '切换到中文' : 'Switch to English'}>
+        <Icon name="globe" size={19}/>{en ? '中文' : 'EN'}
+      </a>
+      <a class="github" href={repo} target="_blank" rel="noopener" aria-label={en ? 'GitHub repository' : 'GitHub 项目'}>
+        <Icon name="github" size={20}/> <span>{en ? 'Source' : '开源项目'}</span>
+      </a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label={en ? 'Navigation menu' : '导航菜单'} aria-controls="navigation" aria-expanded="false">
+      <Icon name="menu" size={22}/>
+    </button>
+  </div>
+</header>

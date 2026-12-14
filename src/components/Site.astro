@@ -1,0 +1,56 @@
+---
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Conversation from './Conversation.astro';
+import Ethos from './Ethos.astro';
+import Download from './Download.astro';
+import '../styles/site.css';
+
+import Meta from './Meta.astro';
+import type { Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} data-type="software" data-radius="round" data-buttons="pill" data-ground="sky" data-motion="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <Meta lang={lang} />
+    <meta name="theme-color" content="#061331" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-serif-cn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/moments/giant-type-pass/moment.css"/>
+    <link rel="modulepreload" href="/assets/moments/moments.js"/>
+    <link rel="modulepreload" href="/assets/moments/lib.js"/>
+    <link rel="modulepreload" href="/assets/moments/giant-type-pass/moment.js"/>
+    <script is:inline>
+      document.documentElement.classList.add('m-enter', 'mo-js');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+  </head>
+  <body>
+    <!-- Software · Brand navy and ice · Host Grotesk · Photo · Nav-centre · Footer-columns · Close-type · Dark-band · Pill · Wordmark · Sky · Giant-type-pass -->
+    <Header lang={lang} />
+    <main id="top">
+      <Hero lang={lang} />
+      <Conversation lang={lang} />
+      <Ethos lang={lang} />
+    </main>
+    <Download lang={lang} />
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+    <script>
+      import '../scripts/sky';
+      import '../scripts/music';
+    </script>
+  </body>
+</html>

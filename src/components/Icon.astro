@@ -1,0 +1,31 @@
+---
+import { siApple, siGithub, siLinux, siDocker } from 'simple-icons';
+import globe from "@tabler/icons/outline/world.svg?raw";
+import windows from '@tabler/icons/filled/brand-windows.svg?raw';
+import download from '@tabler/icons/outline/download.svg?raw';
+import message from '@tabler/icons/outline/message-circle.svg?raw';
+import arrow from '@tabler/icons/outline/arrow-up-right.svg?raw';
+import right from '@tabler/icons/outline/arrow-right.svg?raw';
+import menu from '@tabler/icons/outline/menu.svg?raw';
+import book from '@tabler/icons/outline/book-2.svg?raw';
+import photo from '@tabler/icons/outline/photo.svg?raw';
+import friends from '@tabler/icons/outline/users.svg?raw';
+import heart from '@tabler/icons/outline/heart.svg?raw';
+import replay from '@tabler/icons/outline/refresh.svg?raw';
+import home from '@tabler/icons/outline/home-heart.svg?raw';
+import switcher from '@tabler/icons/outline/replace.svg?raw';
+import moon from '@tabler/icons/outline/moon-stars.svg?raw';
+
+const marks = { macos: siApple, linux: siLinux, github: siGithub, docker: siDocker };
+const glyphs = { globe, windows, download, message, arrow, right, menu, book, photo, friends, heart, replay, home, switcher, moon };
+interface Props {
+  name: keyof typeof marks | keyof typeof glyphs;
+  size?: number;
+}
+const { name, size = 20 } = Astro.props;
+const path = name in marks ? marks[name as keyof typeof marks].path : null;
+const glyph = glyphs[name as keyof typeof glyphs];
+---
+<span aria-hidden="true" class="glyph" style={`--size:${size}px`}>
+  {path ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={path} /></svg> : <Fragment set:html={glyph}/>}
+</span>

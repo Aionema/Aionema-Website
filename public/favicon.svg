@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 -6 360 360"><title>Aionema</title><defs>
+<linearGradient id="near" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="180" y2="0">
+      <stop stop-color="#99c3e5"/>
+      <stop offset="1" stop-color="#e9f1fc"/>
+    </linearGradient>
+    <linearGradient id="far" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="180" y2="0">
+      <stop stop-color="#6b88a6"/>
+      <stop offset="1" stop-color="#9ca7b6"/>
+    </linearGradient>
+</defs>
+<rect x="300" y="-6" width="360" height="360" rx="80" fill="#061331"/>
+<g id="emblem" transform="translate(480 174)">
+      <g fill="none">
+        <circle r="102" stroke="#a2bbcc" stroke-opacity=".52" stroke-width="1.8"/>
+        <ellipse rx="180" ry="48" transform="rotate(32)" stroke="url(#far)" stroke-width="3"/>
+        <ellipse rx="180" ry="48" transform="rotate(-32)" stroke="url(#near)" stroke-width="4"/>
+      </g>
+      <circle cx="-147" cy="93" r="6" fill="#b0d0eb"/>
+      <circle cx="147" cy="-93" r="8" fill="#e7f1fb"/>
+      <path d="M0 -69 L12 -12 69 0 12 12 0 69 -12 12 -69 0 -12 -12 Z" fill="#e0ecfa"/>
+    </g>
+</svg>

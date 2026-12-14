@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { guide, type Language } from '../product';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const traits = en ? [
+  { icon: 'heart', name: 'A mood that carries over', text: 'Tell her in private that you like her singing. When the group asks who wants the mic, she might just volunteer.' },
+  { icon: 'switcher', name: 'A new model, the same Aster', text: 'Try a different chat model whenever you like. Aster’s personality and the memories you’ve made together stay in Aionema.' },
+  { icon: 'home', name: 'Moving together', text: 'Include Ethos5M continuity when you export her life archive. Restore it with the same version on your new computer to pick up where you left off.' },
+] as const : [
+  { icon: 'heart', name: '心情会延续', text: '私聊里你夸她唱得好。晚些时候群里有人点歌，她也许就敢第一个举手了。' },
+  { icon: 'switcher', name: '换个模型，还是她', text: '想试试新的聊天模型？换就好。Aster 的人格和你们一路攒下的回忆，都留在恒宇里。' },
+  { icon: 'home', name: '换台电脑，一起搬家', text: '导出生命档案时，勾选「附带 Ethos5M 延续信息」。在新电脑上用同版本恒宇恢复，接着过你们的日子。' },
+] as const;
+---
+<section class="section ethos" id="ethos" data-moment="giant-type-pass"
+  data-moment-opts={JSON.stringify({ image: '/art/stardust.webp', focusY: 62, travel: 72 })}
+  aria-labelledby="ethos-title">
+  <picture class="scene" aria-hidden="true">
+    <img class="layer" aria-hidden="true" src="/art/aster-ethos.webp" width="1672" height="941" alt={en ? 'Aster cradles a star in her hands by the sea at night.' : '夜海边，Aster 闭上眼，双手捧起一颗星'} loading="lazy" decoding="async" />
+  </picture>
+  <div class="wrap">
+    <div class="ethos-content">
+      <h2 class="mo-gt__type" id="ethos-title">Ethos</h2>
+      <p class="chapter">{en ? 'Every chat changes her.' : '每次相遇，都在改变她。'}</p>
+      <p class="intro">{en ? 'Ethos gives Aster a persistent personality. Turn it on and the time you spend together can shape her mood and her next choice.' : 'Ethos 是恒宇的持续人格内核。启用后，你们相处的点滴会影响 Aster 的心情，也会影响她下一次的选择。'}</p>
+      <div class="traits">
+        {traits.map(({ icon, name, text }, i) =>
+          <details name="traits" open={i === 0}>
+            <summary><Icon name={icon} size={22}/>{name}<span aria-hidden="true"></span></summary>
+            <p>{text}</p>
+          </details>
+        )}
+      </div>
+      <a class="read-more" href={guide('ethos', lang) + '#live-personality'} target="_blank" rel="noopener">
+        {en ? 'How to enable Ethos' : '如何启用 Ethos'} <Icon name="arrow" size={18}/>
+      </a>
+    </div>
+  </div>
+</section>
