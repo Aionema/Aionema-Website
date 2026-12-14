@@ -13,6 +13,12 @@ npm run dev
 
 `npm run check` checks the Astro components and TypeScript. `npm test` builds the site and checks language links, sitemap entries, social images, structured data and Alpha download destinations. Run `npm run preview` to serve the build locally.
 
+## Cloudflare Workers Builds
+
+Connect `Aionema/Aionema-Website` on `main` to the `aionema-website` Worker. Use the repository root, build with `npm run build` and deploy with `npx wrangler deploy`. The [Wrangler configuration](wrangler.jsonc) publishes the static files in `dist` and serves Astro's `404.html` for unknown paths.
+
+To check the deployment locally without uploading, run `npm run build` followed by `npx wrangler deploy --dry-run`. See [Cloudflare's static site guide](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
+
 ## Cloudflare Pages
 
 Connect the `Aionema/Aionema-Website` repository and select the following settings.
