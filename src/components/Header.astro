@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { repo, guide, type Language } from '../product';
+import { repo, docsHome, type Language } from '../product';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -25,7 +25,7 @@ const links = [
         </div>
       ))}
       <div class="nav__item">
-        <a class="nav__link" href={guide('chat', lang)} target="_blank" rel="noopener">
+        <a class="nav__link" href={docsHome(lang)} target="_blank" rel="noopener">
           {en ? 'Docs' : '使用文档'} <Icon name="arrow" size={15}/>
         </a>
       </div>

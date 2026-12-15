@@ -31,6 +31,17 @@ for (const [lang, path] of Object.entries(pages)) {
     assert.ok(existsSync('dist' + new URL(page.image).pathname), page.image);
   });
 
+  test(`${lang} links to the matching docs homepage and guides`, () => {
+    const docs = 'https://docs.aionema.chat' + path;
+    const nav = html.match(/<nav\b[^>]*id="navigation"[^>]*>(.*?)<\/nav>/s)[1];
+    assert.ok(nav.includes(`href="${docs}"`));
+    assert.ok(html.includes(`"softwareHelp":"${docs}"`));
+    for (const topic of ['deploy/', 'platforms/', 'plugins/', 'ethos/#live-personality']) {
+      assert.ok(html.includes(`href="${docs}${topic}"`), topic);
+    }
+    assert.doesNotMatch(html, /github\.com\/Aionema\/Aionema\/blob\/main\/docs\//);
+  });
+
   test(`${lang} has working local targets and directs alpha downloads to GitHub`, () => {
     assert.ok(html.includes('Alpha'));
     assert.equal(html.match(/href="https:\/\/github.com\/Aionema\/Aionema\/releases"/g)?.length, 2);

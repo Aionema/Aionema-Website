@@ -1,5 +1,5 @@
 ---
-import { repo, releases, guide, type Language } from '../product';
+import { repo, releases, docsHome, type Language } from '../product';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
@@ -29,7 +29,7 @@ const schema = {
       '@type': 'SoftwareApplication', '@id': appId, name: 'Aionema', alternateName: '恒宇',
       url: origin, description, image: share, applicationCategory: 'CommunicationApplication',
       operatingSystem: ['Windows', 'macOS', 'Linux'], softwareVersion: 'Alpha',
-      sameAs: repo, releaseNotes: releases, softwareHelp: guide('chat', lang),
+      sameAs: repo, releaseNotes: releases, softwareHelp: docsHome(lang),
       featureList: en
         ? ['QQ and Telegram chats', 'Visual memory', 'Persistent personality with Ethos']
         : ['QQ 与 Telegram 聊天', '图文记忆', 'Ethos 持续人格'],
