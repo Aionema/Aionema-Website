@@ -4,10 +4,10 @@ import { repo, releases, guide, type Language } from '../product';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const title = en ? 'Aionema · An AI chat companion for QQ and Telegram' : 'Aionema 恒宇 · 给 AI 完整的一生 | QQ 与 Telegram 聊天机器人';
+const title = en ? 'Aionema · An AI chat companion for QQ and Telegram' : '恒宇 Aionema · 给 AI 完整的一生 | QQ 与 Telegram 聊天机器人';
 const description = en
   ? 'Meet Aster, an open-source AI chat companion who remembers your nicknames, photos and inside jokes. See how Ethos carries her personality from one chat to the next.'
-  : 'Aionema 恒宇是一款开源 AI 聊天机器人。和 Aster 在 QQ、Telegram 里聊天，分享照片和群里的梗。了解 Ethos 持续人格内核，体验 Alpha 预览版。';
+  : '恒宇 Aionema 是一款开源 AI 聊天机器人。和 Aster 在 QQ、Telegram 里聊天，分享照片和群里的梗。了解 Ethos 持续人格内核，体验 Alpha 预览版。';
 const origin = new URL('/', Astro.site);
 const english = new URL('/en/', origin);
 const url = en ? english : origin;
@@ -46,7 +46,7 @@ const schema = {
 <link rel="alternate" hreflang="x-default" href={origin}/>
 <meta property="og:url" content={url} />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Aionema" />
+<meta property="og:site_name" content={en ? 'Aionema' : '恒宇 Aionema'} />
 <meta property="og:locale" content={en ? 'en_US' : 'zh_CN'} />
 <meta property="og:locale:alternate" content={en ? 'zh_CN' : 'en_US'} />
 <meta property="og:title" content={title} />

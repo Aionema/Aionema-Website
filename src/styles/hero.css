@@ -29,6 +29,22 @@ main > .hero > .wrap { height: 100%; pointer-events: none; }
   letter-spacing: -.047em; margin: 4px 0 0; text-wrap: nowrap; white-space: nowrap;
   width: fit-content; color: #fbfcff; text-shadow: 0 0 34px #a0ceff30;
 }
+#name:lang(zh-CN) {
+  display: flex;
+  align-items: baseline;
+  gap: .16em;
+  line-height: 1.15;
+}
+.brand-zh {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  letter-spacing: .04em;
+}
+.brand-zh + .brand-en {
+  font-size: .39em;
+  letter-spacing: -.035em;
+  line-height: 1;
+  color: #d3eeff;
+}
 .letter-i { display: inline-block; position: relative; }
 .letter-i > span { display: inline-block; clip-path: inset(38% -5% 0); }
 .letter-i::after {

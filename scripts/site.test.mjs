@@ -14,6 +14,8 @@ for (const [lang, path] of Object.entries(pages)) {
   test(`${lang} has its own searchable content and connected translations`, () => {
     assert.ok(html.includes(`<html lang="${lang}"`));
     assert.equal(html.match(/<h1\b/g)?.length, 1);
+    const heading = html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>|\s/g, '');
+    assert.equal(heading, lang === 'zh-CN' ? '恒宇Aionema' : 'Aionema');
     assert.ok(html.includes(`rel="canonical" href="${url}"`));
     assert.ok(html.includes(`property="og:url" content="${url}"`));
     assert.ok(sitemap.includes(`<loc>${url}</loc>`));

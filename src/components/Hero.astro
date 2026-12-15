@@ -22,8 +22,11 @@ const en = lang === 'en';
         )}
       </div>
       <div class="hero__text">
-        <div class="overture" aria-hidden="true"><span class="north-star"></span>恒宇<span class="tail"></span></div>
-        <h1 id="name" data-enter-whole aria-label={en ? 'Aionema, an AI chat companion' : 'Aionema 恒宇，AI 聊天伙伴'}>A<span class="letter-i"><span>i</span></span>onema</h1>
+        {en && <div class="overture" aria-hidden="true"><span class="north-star"></span>恒宇<span class="tail"></span></div>}
+        <h1 id="name" data-enter-whole aria-label={en ? 'Aionema, an AI chat companion' : '恒宇 Aionema，AI 聊天伙伴'}>
+          {!en && <span class="brand-zh">恒宇</span>}
+          <span class="brand-en" lang="en">A<span class="letter-i"><span>i</span></span>onema</span>
+        </h1>
         <p class="slogan">{en ? <>Give AI <span>a life of its own.</span></> : <>给 AI <span>完整的一生。</span></>}</p>
         <p class="hero__lead" aria-live="polite" id="greeting">{en ? <>I’m Aster, an AI friend who remembers you.<br />Say hello. Let’s grow up together.</> : <>我是 Aster，一个会记住你的 AI 聊天伙伴。<br />从第一句「你好」开始，和我一起长大吧。</>}</p>
         <div class="btn-row">
