@@ -1,5 +1,6 @@
 @import './hero.css';
 @import './chapters.css';
+@import './memory.css';
 
 @font-face {
   font-family: "Host Grotesk";
@@ -80,7 +81,7 @@ header.nav { background: transparent; border: none; transition: background .32s 
   font: 500 13px/1 var(--font-text); letter-spacing: .015em; color: #b3e2ff;
   border: 1px solid #95d4ff70; padding: 4px 8px; border-radius: 6px; margin: 0 0 4px 2px;
 }
-.nav__links { gap: clamp(4px, 1.35vw, 28px); }
+.nav__links { gap: clamp(4px, 1vw, 24px); }
 .nav .nav__link {
   display: inline-flex; justify-content: center; gap: 3px; white-space: nowrap; padding-inline: 10px;
   color: #e3edff; font-weight: 450; font-size: 16px; text-shadow: 0 1px 5px #03142f80;
@@ -109,7 +110,7 @@ header.nav { background: transparent; border: none; transition: background .32s 
 
 @media (min-width:1024px) and (max-width:1230px) {
   :root { --gut: 4vw; }
-  .nav .nav__link { padding-inline: 7px; font-size: 15px; }
+  .nav .nav__link { padding-inline: 5px; font-size: 15px; }
   .nav__links { gap: 5px; }
   .nav__actions { gap: 10px; }
   .github { padding-inline: 13px; }

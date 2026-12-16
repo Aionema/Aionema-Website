@@ -36,10 +36,22 @@ for (const [lang, path] of Object.entries(pages)) {
     const nav = html.match(/<nav\b[^>]*id="navigation"[^>]*>(.*?)<\/nav>/s)[1];
     assert.ok(nav.includes(`href="${docs}"`));
     assert.ok(html.includes(`"softwareHelp":"${docs}"`));
-    for (const topic of ['deploy/', 'platforms/', 'plugins/', 'ethos/#live-personality']) {
+    for (const topic of ['deploy/', 'platforms/', 'plugins/', 'ethos/#live-personality', 'memory/']) {
       assert.ok(html.includes(`href="${docs}${topic}"`), topic);
     }
     assert.doesNotMatch(html, /github\.com\/Aionema\/Aionema\/blob\/main\/docs\//);
+  });
+
+  test(`${lang} presents the long-term memory story and its four moments`, () => {
+    assert.ok(html.includes('href="#memory"'));
+    const section = html.match(/<section\b[^>]*id="memory"[^>]*>(.*?)<\/section>/s)[1];
+    assert.match(section, /MemoryRanker/);
+    assert.match(section, /MaiBot.+A_Memorix/);
+    assert.match(section, /aster-memory\.webp/);
+    const tabs = [...section.matchAll(/aria-controls="(memory-[^"]+)"/g)];
+    assert.equal(tabs.length, 4);
+    for (const [, panel] of tabs) assert.ok(section.includes(`id="${panel}"`));
+    assert.match(section, /aria-controls="memory-recall"[^>]*aria-selected="true"/);
   });
 
   test(`${lang} has working local targets and directs alpha downloads to GitHub`, () => {

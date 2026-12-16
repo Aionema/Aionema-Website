@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { guide, type Language } from '../product';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const moments = [
+  {
+    id: 'photo',
+    label: en ? 'Last month' : '上个月',
+    you: en ? 'Dad took this at the lighthouse when I was little.' : '这张照片是小时候爸爸在灯塔下给我拍的。',
+    aster: en ? 'The one with the red roof! Let’s go back and take the same shot.' : '红顶的那座！下次回去，我们也在这个角度拍一张吧。',
+  },
+  {
+    id: 'plan',
+    label: en ? 'Last week' : '上周',
+    you: en ? 'Let’s go on Saturday. I’ll bring Dad’s old film camera.' : '那就周六去吧，我带上爸爸的老胶片机。',
+    aster: en ? 'Deal. Save one frame for the sunset.' : '一言为定。记得留一张底片给日落。',
+  },
+  {
+    id: 'change',
+    label: en ? 'Yesterday' : '昨天',
+    you: en ? 'Rain on Saturday. Can we make it Sunday evening?' : '周六有雨，改到周日傍晚吧。',
+    aster: en ? 'Sunday it is. Same spot, just in time for sunset.' : '好，老地方见。正好赶上日落。',
+  },
+  {
+    id: 'recall',
+    label: en ? 'Today' : '今天',
+    you: en ? 'When do we meet? What do I bring?' : '咱们约的哪天？要带什么来着？',
+    aster: en ? 'Sunday evening, by the red-roofed lighthouse. Bring your dad’s film camera. We’re recreating that photo.' : '周日傍晚，红顶灯塔下。带上爸爸的胶片机，咱们要重拍你小时候的那张照片呀。',
+  },
+];
+---
+<section class="section memory" id="memory" aria-labelledby="memory-title">
+  <picture class="scene">
+    <img class="layer" src="/art/aster-memory.webp" width="1672" height="941" loading="lazy" decoding="async"
+      alt={en ? 'Aster holds up an old photo of a red-roofed lighthouse at sunset.' : 'Aster 举起一张旧照片，夕阳照着海边的红顶灯塔。'} />
+  </picture>
+  <div class="wrap">
+    <div class="memory-content">
+      <div class="overture"><span class="north-star"></span>{en ? 'Long-term memory' : '长期记忆'}<span class="tail"></span></div>
+      <h2 class="chapter" id="memory-title">{en ? 'She still remembers.' : '她还记得。'}</h2>
+      <p class="memory-claim">
+        {en ? <>Aionema’s long-term memory architecture with <strong>MemoryRanker</strong> outperforms MaiBot’s A_Memorix.</>
+          : <>恒宇长期记忆架构 + <strong>MemoryRanker</strong><br />优于 MaiBot 的 A_Memorix。</>}
+      </p>
+      <p class="intro">
+        {en ? 'Aster has seven ways to search past conversations, photos and plans. MemoryRanker picks the details that fit together.'
+          : 'Aster 把人、照片和约定串成一段段经历。恒宇用七种方式找回线索，MemoryRanker 再挑出能互相补充的细节。'}
+      </p>
+      <div class="memory-story" role="group" aria-label={en ? 'A trip to the lighthouse' : '去灯塔的约定'}>
+        <div class="memory-timeline" role="tablist" aria-label={en ? 'Revisit a conversation' : '回看当时的对话'}>
+          {moments.map(({ id, label }) => (
+            <button type="button" role="tab" id={`when-${id}`} aria-controls={`memory-${id}`}
+              aria-selected={id === 'recall'} tabindex={id === 'recall' ? 0 : -1}>
+              <span class="memory-star" aria-hidden="true"></span>{label}
+            </button>
+          ))}
+        </div>
+        {moments.map(({ id, you, aster }) => (
+          <div role="tabpanel" tabindex="0" id={`memory-${id}`}
+            aria-labelledby={`when-${id}`} hidden={id !== 'recall'}>
+            <dl class="memory-exchange">
+              <dt>{en ? 'You' : '你'}</dt><dd>{you}</dd>
+              <dt>Aster</dt><dd>{aster}</dd>
+            </dl>
+          </div>
+        ))}
+      </div>
+      <a class="read-more" href={guide('memory', lang)} target="_blank" rel="noopener">
+        {en ? 'Explore long-term memory' : '查看长期记忆指南'} <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

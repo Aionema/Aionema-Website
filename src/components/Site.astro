@@ -3,6 +3,7 @@ import Header from './Header.astro';
 import Hero from './Hero.astro';
 import Conversation from './Conversation.astro';
 import Ethos from './Ethos.astro';
+import Memory from './Memory.astro';
 import Download from './Download.astro';
 import '../styles/site.css';
 
@@ -43,6 +44,7 @@ const { lang } = Astro.props;
       <Hero lang={lang} />
       <Conversation lang={lang} />
       <Ethos lang={lang} />
+      <Memory lang={lang} />
     </main>
     <Download lang={lang} />
     <script is:inline type="module" src="/assets/system.js"></script>

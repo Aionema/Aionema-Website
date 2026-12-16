@@ -1,4 +1,4 @@
-/* Three scenes follow Aster from a day by the sea to the next dawn. */
+/* Follow Aster from a day by the sea to the next dawn. */
 main > .section, footer.closing {
   overflow: visible; isolation: isolate; padding-block: var(--nav) 32px;
 }

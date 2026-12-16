@@ -6,8 +6,8 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const title = en ? 'Aionema · An AI chat companion for QQ and Telegram' : '恒宇 Aionema · 给 AI 完整的一生 | QQ 与 Telegram 聊天机器人';
 const description = en
-  ? 'Meet Aster, an open-source AI chat companion who remembers your nicknames, photos and inside jokes. See how Ethos carries her personality from one chat to the next.'
-  : '恒宇 Aionema 是一款开源 AI 聊天机器人。和 Aster 在 QQ、Telegram 里聊天，分享照片和群里的梗。了解 Ethos 持续人格内核，体验 Alpha 预览版。';
+  ? 'Meet Aster on QQ and Telegram. Explore Aionema’s long-term memory, MemoryRanker and Ethos through a photo, a change of plans and a promise she remembers.'
+  : '恒宇 Aionema 是一款开源 AI 聊天机器人。在 QQ 和 Telegram 里认识 Aster。从一张旧照片到一次改期，体验恒宇的长期记忆架构、MemoryRanker 和 Ethos 持续人格内核。';
 const origin = new URL('/', Astro.site);
 const english = new URL('/en/', origin);
 const url = en ? english : origin;
@@ -31,8 +31,8 @@ const schema = {
       operatingSystem: ['Windows', 'macOS', 'Linux'], softwareVersion: 'Alpha',
       sameAs: repo, releaseNotes: releases, softwareHelp: docsHome(lang),
       featureList: en
-        ? ['QQ and Telegram chats', 'Visual memory', 'Persistent personality with Ethos']
-        : ['QQ 与 Telegram 聊天', '图文记忆', 'Ethos 持续人格'],
+        ? ['QQ and Telegram chats', 'Visual memory', 'Persistent personality with Ethos', 'Long-term memory and MemoryRanker']
+        : ['QQ 与 Telegram 聊天', '图文记忆', 'Ethos 持续人格', '长期记忆架构与 MemoryRanker'],
     },
   ],
 };

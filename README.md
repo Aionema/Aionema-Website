@@ -38,5 +38,6 @@ The output is static. Cloudflare Pages serves `404.html` for unknown paths and a
 - `src/components/Site.astro` assembles both pages. Each component keeps its Chinese and English strings together.
 - During Alpha, both download actions link to the public [GitHub releases](https://github.com/Aionema/Aionema/releases) list. When public beta starts, update `src/product.ts`, the download copy, the metadata and the Alpha assertions in the site tests together.
 - The chat previews are local scripted exchanges. The music uses Web Audio and starts on request. The artwork, icons and fonts load locally.
-- Aster's four original illustrations are in `public/art`. The emblem is taken from the project's original brand SVG. The wordmark uses Cormorant Garamond, the signature uses Allura and the Chinese display font is a subset of Noto Serif SC. Extend the font subset when adding new Chinese display text.
+- The long-term memory section at `#memory` follows a lighthouse trip across four conversations. Both languages link directly to the memory handbook.
+- Aster's five original illustrations are in `public/art`. The emblem is taken from the project's original brand SVG. The wordmark uses Cormorant Garamond, the signature uses Allura and the Chinese display font is a subset of Noto Serif SC. Extend the font subset when adding new Chinese display text.
 - The site uses Host Grotesk, Tabler Icons, Simple Icons and the Taste Skill layout and motion assets. Font and icon license files are in `public/licenses`.

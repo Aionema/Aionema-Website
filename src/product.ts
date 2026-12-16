@@ -5,6 +5,6 @@ export const releases = `${repo}/releases`;
 
 export const docsHome = (lang: Language) =>
   `https://docs.aionema.chat/${lang === 'en' ? 'en/' : ''}`;
-type ChatGuide = 'chat' | 'deploy' | 'plugins' | 'platforms' | 'ethos';
+type ChatGuide = 'chat' | 'deploy' | 'plugins' | 'platforms' | 'ethos' | 'memory';
 export const guide = (topic: ChatGuide, lang: Language) =>
   `${docsHome(lang)}${topic}/`;

@@ -1,0 +1,161 @@
+/* Keep the lighthouse photograph visible to the left of the conversation. */
+main > #memory {
+  --pos: 42% 45%;
+  background: #020e30;
+  min-height: 100svh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding-block: calc(var(--nav) + 32px) 36px;
+}
+main > #memory > .wrap { height: auto; flex: 1 0 auto; }
+.memory .scene::after {
+  content: '';
+  position: absolute;
+  inset: var(--bleed) 0 0;
+  background: linear-gradient(90deg, transparent 40%, #020e30cc 52%, transparent 70%);
+  mask-image: linear-gradient(transparent 46%, black 82%);
+}
+.memory-content {
+  align-self: flex-end;
+  width: calc(50% - var(--gutter) / 2);
+}
+.memory .overture {
+  font: 500 16px/1.5 var(--font-text);
+  letter-spacing: .14em;
+  color: #b6e4ff;
+}
+.memory .overture:lang(en) { letter-spacing: .05em; }
+.memory h2.chapter {
+  margin: 12px 0 16px;
+  font-size: clamp(46px, min(5.3vw, 8.6svh), 92px);
+}
+.memory h2.chapter:lang(en) { font-size: clamp(42px, min(4.5vw, 8svh), 80px); }
+.memory-claim {
+  font-size: clamp(21px, 1.8vw, 30px);
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.memory-claim strong { color: #a9e3ff; font-weight: 600; }
+.memory .intro {
+  margin-top: 16px;
+  max-width: 32em;
+  font-size: clamp(16px, 1.22vw, 20px);
+  color: #c9dbf6;
+}
+.memory-story { margin-top: clamp(24px, 4svh, 44px); }
+.memory-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+.memory-timeline::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  inset: 14px 0 auto;
+  background: linear-gradient(90deg, transparent, #72a1cf85 12.5%, #cbeeffbd 87.5%, transparent);
+}
+.memory-timeline button {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 5px;
+  min-height: 62px;
+  padding: 0 0 6px;
+  color: #b4cbe6;
+  font-size: 15px;
+  border: none;
+  background: none;
+  transition: color .2s;
+}
+.memory-timeline button:hover,
+.memory-timeline button[aria-selected="true"] { color: white; }
+.memory-star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #b1dbff;
+  transition: scale .25s;
+}
+.memory-star::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  border: 1px solid currentColor;
+  background: #071939;
+}
+.memory-timeline button:hover .memory-star { scale: 1.25; }
+.memory-timeline button:active .memory-star { scale: .94; }
+.memory-timeline [aria-selected="true"] .memory-star {
+  color: white;
+  filter: drop-shadow(0 0 7px #65d8ff);
+}
+.memory-timeline [aria-selected="true"] .memory-star::before {
+  width: 23px;
+  height: 23px;
+  rotate: none;
+  clip-path: var(--diamond);
+  background: currentColor;
+}
+.memory-exchange {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-content: start;
+  gap: 12px 20px;
+  margin: 20px 0 0;
+  min-height: calc(5.1em + 12px);
+  font-size: clamp(16px, 1.28vw, 20px);
+  line-height: 1.7;
+}
+.memory-exchange dt { font-weight: 500; color: #c0d0ea; }
+.memory-exchange dt:last-of-type { color: #9ee0ff; }
+.memory-exchange dd { margin: 0; color: #f4f9ff; }
+.memory .read-more { margin-top: 14px; }
+
+@media (min-aspect-ratio: 21/20) and (max-aspect-ratio: 3/2) {
+  .memory .layer { mask-image: linear-gradient(90deg, black 36%, transparent 58%); }
+}
+@media (min-aspect-ratio: 21/20) and (max-width: 1023px) {
+  .memory-content { width: 53%; }
+  .memory .layer { mask-image: linear-gradient(90deg, black 30%, transparent 51%); }
+  .memory-claim { font-size: clamp(17px, 2.2vw, 21px); }
+}
+@media (orientation: landscape) and (max-height: 810px) {
+  .memory h2.chapter { margin: 5px 0 12px; }
+  .memory-claim { font-size: clamp(18px, 1.65vw, 23px); }
+  .memory .intro { font-size: 16px; margin-top: 10px; line-height: 1.65; }
+  .memory-story { margin-top: 18px; }
+  .memory-exchange { margin-top: 12px; font-size: 16px; }
+}
+@media (max-width: 1023px) and (orientation: portrait), (max-aspect-ratio: 21/20) {
+  main > #memory { padding-top: clamp(230px, 37svh, 540px); padding-bottom: 30px; }
+  .memory .scene::after { display: none; }
+  .memory .layer {
+    height: clamp(355px, 51svh, 705px);
+    object-position: 13% 36%;
+    mask-image: linear-gradient(#000 56%, transparent 92%);
+  }
+  .memory-content { width: 100%; }
+  .memory h2.chapter { margin: 8px 0 12px; }
+  .memory .intro { max-width: none; }
+}
+@media (max-width: 639px) and (orientation: portrait) {
+  main > #memory { padding-top: clamp(212px, 31svh, 380px); padding-bottom: 22px; }
+  .memory .layer { height: clamp(338px, 47svh, 510px); object-position: 17% 36%; }
+  .memory .overture { font-size: 14px; }
+  .memory h2.chapter, .memory h2.chapter:lang(en) { font-size: clamp(32px, 9.5vw, 42px); }
+  .memory-claim { font-size: clamp(16px, 4.65vw, 21px); }
+  .memory .intro { margin-top: 12px; line-height: 1.6; }
+  .memory-story { margin-top: 18px; }
+  .memory-timeline button { font-size: 14px; }
+  .memory-exchange { gap: 9px 12px; margin-top: 8px; font-size: 16px; line-height: 1.55; }
+  .memory .read-more { margin-top: 10px; }
+}
+@media (max-width: 370px) {
+  .memory-timeline button { font-size: 13px; }
+}
